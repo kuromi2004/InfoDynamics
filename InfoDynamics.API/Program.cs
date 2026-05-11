@@ -60,6 +60,11 @@ builder.Services.AddScoped<IWriteServiceAsync<VacacionDto.VacacionCreateDTO>, Wr
 builder.Services.AddScoped<IWriteServiceAsync<VacacionDto.VacacionAprobacionDTO>, WriteServiceAsync<Vacacion, VacacionDto.VacacionAprobacionDTO>>();
 builder.Services.AddScoped<IWriteServiceAsync<RegistroJornadaDto>, WriteServiceAsync<Registro, RegistroJornadaDto>>();
 
+
+// LOGICA DE NEGOCIO
+builder.Services.AddScoped<EmpresaService>();
+
+
 // Servicios de dominio
 builder.Services.AddScoped<Iusuarioservicio, UsuarioServicio>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -188,3 +193,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+

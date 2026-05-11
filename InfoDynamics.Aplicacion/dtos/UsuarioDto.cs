@@ -19,7 +19,7 @@ namespace InfoDynamics.Aplicacion.dtos
         [Required, EmailAddress]
         public string email { get; set; } = null!;
 
-        [Required, MinLength(8, ErrorMessage = "La contraseña debe tener mínimo 8 caracteres.")]
+        [Required, MinLength(8, ErrorMessage = "La contraseï¿½a debe tener mï¿½nimo 8 caracteres.")]
         public string contrasena { get; set; } = null!;
 
         [Required, RegularExpression("Administrador|Empleado")]

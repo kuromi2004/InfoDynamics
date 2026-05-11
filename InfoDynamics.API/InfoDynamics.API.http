@@ -1,6 +1,14 @@
 @InfoDynamics.API_HostAddress = http://localhost:5248
 
-GET {{InfoDynamics.API_HostAddress}}/weatherforecast/
+GET http://localhost:5248/api/empresa/1
 Accept: application/json
 
 ###
+POST http://localhost:5248/api/empresa
+Content-Type: application/json
+
+{
+"Nombre": "EcoPet",
+"descripcion": "Empresa de tecnología"
+}
+

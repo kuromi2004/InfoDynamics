@@ -69,7 +69,7 @@ namespace InfoDynamics.API.Controllers
             try
             {
                 await _writeService.AddAsync(dto);
-                return Ok(new { mensaje = "Vacación solicitada correctamente." });
+                return Ok(new { mensaje = "Vacaciï¿½n solicitada correctamente." });
             }
             catch (Exception ex)
             {
@@ -99,7 +99,7 @@ namespace InfoDynamics.API.Controllers
                 var vacacion = await _readService.GetByIdAsync(dto.VacacionId);
 
                 if (vacacion == null)
-                    return NotFound(new { mensaje = $"No se encontró la solicitud con ID {dto.VacacionId}" });
+                    return NotFound(new { mensaje = $"No se encontrï¿½ la solicitud con ID {dto.VacacionId}" });
 
                 if (vacacion.EstadoAprobacion != "Pendiente")
                     return BadRequest(new { mensaje = "Esta solicitud ya fue evaluada anteriormente." });
@@ -107,7 +107,7 @@ namespace InfoDynamics.API.Controllers
                
                 await _writeAprobacionService.UpdateAsync(dto);
 
-                return Ok(new { mensaje = "Estado de la vacación actualizado exitosamente." });
+                return Ok(new { mensaje = "Estado de la vacaciï¿½n actualizado exitosamente." });
             }
             catch (EntityNotFoundException ex)
             {

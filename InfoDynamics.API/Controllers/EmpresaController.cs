@@ -1,25 +1,41 @@
 
 using InfoDynamics.Aplicacion.CustomException;
 using InfoDynamics.Aplicacion.dtos;
-using InfoDynamics.Aplicacion.servicio.IServicios;
 using InfoDynamics.Aplicacion.servicio;
+using InfoDynamics.Aplicacion.servicio.IServicios;
+using InfoDynamics.Aplicacion.servicios.Servicios;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace InfoDynamics.API.Controllers
+
+
 {
     [ApiController]
     [Route("api/[controller]")]
+
+
+
     public class EmpresaController : ControllerBase
     {
         private readonly IReadServiceAsync<EmpresaDto> _readService;
         private readonly IWriteServiceAsync<EmpresaDto> _writeService;
+        private readonly EmpresaService _empresaService;
 
-        public EmpresaController(IReadServiceAsync<EmpresaDto> readService, IWriteServiceAsync<EmpresaDto> writeService)
+        public EmpresaController(
+            IReadServiceAsync<EmpresaDto> readService,
+
+            IWriteServiceAsync<EmpresaDto> writeService,
+
+            EmpresaService empresaService)
         {
             _readService = readService;
+
             _writeService = writeService;
+
+            _empresaService = empresaService;
         }
-        
+
         [HttpGet]
       
        
@@ -50,17 +66,59 @@ namespace InfoDynamics.API.Controllers
                 return NotFound(new { message = ex.Message });
             }
         }
-
+        
         [HttpPost]
-        public async Task<ActionResult> Create([FromBody] EmpresaDto dto)
+
+       
+        public async Task<ActionResult> Create(
+            [FromBody] EmpresaDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+           
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
 
-            await _writeService.AddAsync(dto);
-            // Asumiendo que EmpresaDto tiene una propiedad IDEmpresa según tu código anterior
-            return CreatedAtAction(nameof(GetById), new { id = dto.IDEmpresa }, dto);
+                var empresaCreada =
+                    await _empresaService
+                        .CreateFromDtoAsync(dto);
+
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new
+                    {
+                        id = empresaCreada.id_empresa
+                    },
+                    empresaCreada);
+            }
+
+            catch (ValidationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
+
+            catch (ConflictException ex)
+            {
+                return Conflict(new
+                {
+                    message = ex.Message
+                });
+            }
+
+            catch (Exception)
+            {
+                return StatusCode(500, new
+                {
+                    message =
+                        "OcurriÃ³ un error interno del servidor."
+                });
+            }
         }
-
         [HttpPut("{id}")]
         public async Task<ActionResult> Update(int id, [FromBody] EmpresaDto dto)
         {

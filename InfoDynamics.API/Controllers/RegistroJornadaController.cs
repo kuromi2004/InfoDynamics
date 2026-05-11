@@ -75,10 +75,10 @@ namespace InfoDynamics.Aplicacion.Controllers {
                 return BadRequest(new { message = "El ID de la ruta no coincide con el del objeto." });
             }
 
-            // Aquí podrías envolver en un try-catch por si el registro no existe
+            // Aqui podras envolver en un try-catch por si el registro no existe
             await _writeService.UpdateAsync(dto);
 
-            return NoContent(); // Devuelve 204 No Content (estándar para un PUT exitoso)
+            return NoContent(); // Devuelve 204 No Content (estandar para un PUT exitoso)
         }
 
         [HttpDelete("{id}")]
