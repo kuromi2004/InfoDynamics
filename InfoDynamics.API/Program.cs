@@ -63,6 +63,7 @@ builder.Services.AddScoped<IWriteServiceAsync<RegistroJornadaDto>, WriteServiceA
 
 // LOGICA DE NEGOCIO
 builder.Services.AddScoped<EmpresaService>();
+builder.Services.AddScoped<IVacacionAprobacionService,VacacionAprobacionService>();
 
 
 // Servicios de dominio
